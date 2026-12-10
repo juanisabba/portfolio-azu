@@ -127,7 +127,7 @@ export default function SplashColumns({ slides, perColumn = 6 }: Props) {
   return (
     <>
       <InlineScript html={SPLASH_SKIP_SCRIPT} />
-      <section className="splash fixed inset-0 z-50 overflow-hidden bg-black">
+      <section className="splash fixed inset-0 z-50 overflow-hidden bg-background">
         <div className="absolute inset-0 grid grid-cols-2 gap-3 px-3 md:grid-cols-3 md:gap-[2.5vw] md:px-[6vw]">
           {columns.map((photos, c) => (
             <div

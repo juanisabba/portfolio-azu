@@ -140,7 +140,7 @@ export default function HomeSlideshow({ slides, interval = 312 }: Props) {
   return (
     <>
       <InlineScript html={SPLASH_SKIP_SCRIPT} />
-      <section className="splash fixed inset-0 z-50 overflow-hidden bg-black">
+      <section className="splash fixed inset-0 z-50 overflow-hidden bg-background">
         {backdrop && (
           // eslint-disable-next-line @next/next/no-img-element
           <img

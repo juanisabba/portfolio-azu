@@ -19,7 +19,25 @@ export type Project = {
    * file name, as "x% y%". Photos not listed are centered.
    */
   focus?: Record<string, string>;
+  /** How the project is laid out on the home page. Defaults to the first two photos side by side. */
+  home?: HomeLayout;
 };
+
+/**
+ * Home page layouts. Photos are file names inside `public/projects/<slug>/`;
+ * aspect ratios are CSS values ("3/2") and crop the photo around its focus.
+ * - full: one photo edge to edge.
+ * - pair: two photos side by side.
+ * - triptych: three photos side by side.
+ * - staggered: a big photo and a small one set lower, on the other side (flip swaps sides).
+ * - offset: one photo off to a side, the title and description beside it.
+ */
+export type HomeLayout =
+  | { type: "full"; image: string; aspect?: string }
+  | { type: "pair"; images: [string, string]; aspect?: string }
+  | { type: "triptych"; images: [string, string, string] }
+  | { type: "staggered"; images: [string, string]; flip?: boolean }
+  | { type: "offset"; image: string; side: "left" | "right" };
 
 const photos = (slug: string, count: number) =>
   Array.from({ length: count }, (_, i) => `/projects/${slug}/${String(i + 1).padStart(2, "0")}.jpg`);
@@ -34,6 +52,7 @@ export const projects: Project[] = [
     // 01: seated on the stool. 02: lying on the floor, chin on fist.
     // 03: landscape, reclining; he sits on the right third.
     focus: { "01.jpg": "35% 30%", "02.jpg": "58% 40%", "03.jpg": "72% 40%" },
+    home: { type: "full", image: "03.jpg", aspect: "3/2" },
   },
   {
     slug: "the-new-west",
@@ -43,6 +62,7 @@ export const projects: Project[] = [
     images: photos("the-new-west", 2),
     // 01: upper body. 02: raised boot + his hands.
     focus: { "01.jpg": "55% 30%", "02.jpg": "42% 55%" },
+    home: { type: "staggered", images: ["01.jpg", "02.jpg"] },
   },
   {
     slug: "pinko",
@@ -52,6 +72,7 @@ export const projects: Project[] = [
     description: "Studio e-commerce. Blue croc leather, washed denim and red accents.",
     images: photos("pinko", 6),
     focus: { "01.jpg": "46% 30%", "02.jpg": "50% 25%", "05.jpg": "50% 40%", "06.jpg": "50% 55%" },
+    home: { type: "triptych", images: ["01.jpg", "02.jpg", "03.jpg"] },
   },
   {
     slug: "pedro-del-hierro",
@@ -62,6 +83,7 @@ export const projects: Project[] = [
     images: photos("pedro-del-hierro", 4),
     // 03: upper hand gripping the sweater.
     focus: { "01.jpg": "43% 8%", "02.jpg": "47% 26%", "03.jpg": "60% 28%" },
+    home: { type: "offset", image: "02.jpg", side: "right" },
   },
   {
     slug: "aquazzura",
@@ -71,6 +93,7 @@ export const projects: Project[] = [
     description: "Accessories still life. Photography: Alexander Gross & Jennifer Bauser.",
     images: photos("aquazzura", 2),
     focus: { "01.jpg": "56% 42%", "02.jpg": "50% 39%", "home-01.jpg": "50% 45%", "home-02.jpg": "54% 46%" },
+    home: { type: "full", image: "home-01.jpg", aspect: "16/9" },
   },
   {
     slug: "carolina-herrera",
@@ -80,6 +103,7 @@ export const projects: Project[] = [
     description: "In-store display: rails, leather goods and an equestrian window.",
     images: ["02.jpg", "03.jpg", "04.jpg", "05.jpg"].map((f) => `/projects/carolina-herrera/${f}`),
     focus: { "02.jpg": "45% 62%" },
+    home: { type: "staggered", images: ["03.jpg", "02.jpg"], flip: true },
   },
   {
     slug: "purificacion-garcia",
@@ -89,6 +113,7 @@ export const projects: Project[] = [
     description: "Rail styling and in-store display. Seasonal collections.",
     images: ["01.jpg", "03.jpg", "08.jpg", "11.jpg"].map((f) => `/projects/purificacion-garcia/${f}`),
     focus: { "01.jpg": "53% 50%" },
+    home: { type: "pair", images: ["01.jpg", "03.jpg"], aspect: "4/3" },
   },
   {
     slug: "back-in-70s",
@@ -97,6 +122,7 @@ export const projects: Project[] = [
     description: "Editorial in a classic Buenos Aires apartment. Natural light, two looks.",
     images: ["01.jpg", "02.jpg", "05.jpg", "06.jpg"].map((f) => `/projects/back-in-70s/${f}`),
     focus: { "01.jpg": "54% 42%", "02.jpg": "56% 39%" },
+    home: { type: "pair", images: ["01.jpg", "02.jpg"] },
   },
   {
     slug: "avant-garde-in-the-city",
@@ -105,6 +131,7 @@ export const projects: Project[] = [
     description: "Shot on the streets of Buenos Aires. Black, sheer layers and tartan.",
     images: ["02.jpg", "03.jpg", "04.jpg"].map((f) => `/projects/avant-garde-in-the-city/${f}`),
     focus: { "02.jpg": "58% 33%" },
+    home: { type: "triptych", images: ["02.jpg", "03.jpg", "04.jpg"] },
   },
   {
     slug: "aura-botanica",
@@ -113,6 +140,7 @@ export const projects: Project[] = [
     description: "Romantic editorial among iron and glass. White and flowers.",
     images: ["02.jpg", "03.jpg"].map((f) => `/projects/aura-botanica/${f}`),
     focus: { "02.jpg": "50% 40%" },
+    home: { type: "offset", image: "02.jpg", side: "left" },
   },
 ];
 

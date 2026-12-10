@@ -15,7 +15,10 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center md:px-10 md:pt-28">
+    <div
+      data-flush-footer
+      className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center md:px-10 md:pt-28"
+    >
       <Reveal>
         <h1 className="font-serif text-4xl leading-none font-light md:text-6xl">
           Hi!! I&rsquo;m <em className="italic">Azul.</em>
@@ -26,19 +29,6 @@ export default function AboutPage() {
           <p>
             Based in Buenos Aires, I&rsquo;m a fashion stylist and producer with a strong interest in visual
             storytelling, aesthetics and creative direction.
-          </p>
-        </Reveal>
-        <Reveal>
-          <p>
-            My work explores the relationship between fashion, image and visual identity. I love combining a refined
-            aesthetic sensibility with attention to detail, approaching each project with a conceptual mindset and a
-            focus on composition, balance, textures and visual narratives.
-          </p>
-        </Reveal>
-        <Reveal>
-          <p>
-            With experience in fashion styling, production and visual merchandising, I enjoy turning ideas into cohesive
-            visual experiences, from the initial concept to the final execution.
           </p>
         </Reveal>
         <Reveal>
@@ -56,7 +46,7 @@ export default function AboutPage() {
         </Reveal>
       </div>
 
-      <div className="mt-20 flex w-full flex-col pb-16 md:mt-28 md:pb-24">
+      <div className="mt-14 flex w-full flex-col pb-16 md:mt-16 md:pb-24">
         <Reveal>
           <Section label="Contact">
             <Link

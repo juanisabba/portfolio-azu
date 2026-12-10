@@ -1,4 +1,4 @@
-import ProjectRow from "@/components/ProjectRow";
+import ProjectFeature from "@/components/ProjectFeature";
 import Splash from "@/components/Splash";
 import { projects } from "@/data/projects";
 
@@ -9,9 +9,9 @@ export default function Home() {
 
       <Splash />
 
-      <div data-flush-footer className="flex flex-col gap-1">
+      <div className="flex flex-col gap-32 md:gap-56">
         {projects.map((p, i) => (
-          <ProjectRow key={p.slug} project={p} index={i} priority={i === 0} />
+          <ProjectFeature key={p.slug} project={p} index={i} />
         ))}
       </div>
     </>

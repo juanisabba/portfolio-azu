@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const { prev, next } = getAdjacent(slug);
 
   return (
-    <div className="mx-auto max-w-[1600px] px-4 md:px-10">
+    <div data-flush-footer className="mx-auto max-w-[1600px] px-4 md:px-10">
       <header className="grid gap-8 pt-12 pb-12 md:grid-cols-12 md:pt-20 md:pb-16">
         <Reveal className="md:col-span-7">
           <h1 className="font-serif text-5xl leading-none font-light md:text-8xl">{project.title}</h1>
@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <Gallery images={project.images} title={project.title} />
 
-      <nav className="mt-20 flex justify-between border-t border-foreground/10 pt-8 text-xs tracking-[0.2em] uppercase">
+      <nav className="mt-20 flex justify-between border-t border-foreground/10 py-8 text-xs tracking-[0.2em] uppercase">
         <Link href={`/projects/${prev.slug}`} className="hover:opacity-50">
           ← {prev.title}
         </Link>
