@@ -26,14 +26,14 @@ const photos = (slug: string, count: number) =>
 
 export const projects: Project[] = [
   {
-    slug: "pedro-del-hierro",
-    title: "Pedro de Hierro",
-    role: "E-commerce",
-    client: "Pedro de Hierro",
-    description: "Menswear e-commerce production. Studio with industrial backdrop.",
-    images: photos("pedro-del-hierro", 4),
-    // 03: upper hand gripping the sweater.
-    focus: { "01.jpg": "43% 8%", "02.jpg": "47% 26%", "03.jpg": "60% 28%" },
+    slug: "side-quest",
+    title: "Side Quest",
+    role: "Styling",
+    description: "Menswear editorial. Red track jacket, shirt and tie, beret and wide trousers.",
+    images: photos("side-quest", 3),
+    // 01: seated on the stool. 02: lying on the floor, chin on fist.
+    // 03: landscape, reclining; he sits on the right third.
+    focus: { "01.jpg": "35% 30%", "02.jpg": "58% 40%", "03.jpg": "72% 40%" },
   },
   {
     slug: "the-new-west",
@@ -45,15 +45,6 @@ export const projects: Project[] = [
     focus: { "01.jpg": "55% 30%", "02.jpg": "42% 55%" },
   },
   {
-    slug: "aquazzura",
-    title: "Bodegón Aquazzura",
-    role: "Styling",
-    client: "Aquazzura",
-    description: "Accessories still life. Photography: Alexander Gross & Jennifer Bauser.",
-    images: photos("aquazzura", 2),
-    focus: { "01.jpg": "56% 42%", "02.jpg": "50% 39%", "home-01.jpg": "50% 45%", "home-02.jpg": "54% 46%" },
-  },
-  {
     slug: "pinko",
     title: "Pinko",
     role: "E-commerce",
@@ -63,13 +54,32 @@ export const projects: Project[] = [
     focus: { "01.jpg": "46% 30%", "02.jpg": "50% 25%", "05.jpg": "50% 40%", "06.jpg": "50% 55%" },
   },
   {
+    slug: "pedro-del-hierro",
+    title: "Pedro de Hierro",
+    role: "E-commerce",
+    client: "Pedro de Hierro",
+    description: "Menswear e-commerce production. Studio with industrial backdrop.",
+    images: photos("pedro-del-hierro", 4),
+    // 03: upper hand gripping the sweater.
+    focus: { "01.jpg": "43% 8%", "02.jpg": "47% 26%", "03.jpg": "60% 28%" },
+  },
+  {
+    slug: "aquazzura",
+    title: "Bodegón Aquazzura",
+    role: "Styling",
+    client: "Aquazzura",
+    description: "Accessories still life. Photography: Alexander Gross & Jennifer Bauser.",
+    images: photos("aquazzura", 2),
+    focus: { "01.jpg": "56% 42%", "02.jpg": "50% 39%", "home-01.jpg": "50% 45%", "home-02.jpg": "54% 46%" },
+  },
+  {
     slug: "carolina-herrera",
     title: "Carolina Herrera",
     role: "Visual Merchandising",
     client: "Carolina Herrera",
     description: "In-store display: rails, leather goods and an equestrian window.",
-    images: photos("carolina-herrera", 5),
-    focus: { "01.jpg": "45% 60%", "02.jpg": "45% 62%" },
+    images: ["02.jpg", "03.jpg", "04.jpg", "05.jpg"].map((f) => `/projects/carolina-herrera/${f}`),
+    focus: { "02.jpg": "45% 62%" },
   },
   {
     slug: "purificacion-garcia",
@@ -77,15 +87,15 @@ export const projects: Project[] = [
     role: "Visual Merchandising",
     client: "Purificación García",
     description: "Rail styling and in-store display. Seasonal collections.",
-    images: photos("purificacion-garcia", 12),
-    focus: { "01.jpg": "53% 50%", "02.jpg": "55% 45%" },
+    images: ["01.jpg", "03.jpg", "08.jpg", "11.jpg"].map((f) => `/projects/purificacion-garcia/${f}`),
+    focus: { "01.jpg": "53% 50%" },
   },
   {
     slug: "back-in-70s",
     title: "Back in 70s",
     role: "Production & Styling",
     description: "Editorial in a classic Buenos Aires apartment. Natural light, two looks.",
-    images: photos("back-in-70s", 6),
+    images: ["01.jpg", "02.jpg", "05.jpg", "06.jpg"].map((f) => `/projects/back-in-70s/${f}`),
     focus: { "01.jpg": "54% 42%", "02.jpg": "56% 39%" },
   },
   {
@@ -93,16 +103,16 @@ export const projects: Project[] = [
     title: "Avant-Garde in the City",
     role: "Production & Styling",
     description: "Shot on the streets of Buenos Aires. Black, sheer layers and tartan.",
-    images: photos("avant-garde-in-the-city", 5),
-    focus: { "01.jpg": "56% 35%", "02.jpg": "58% 33%" },
+    images: ["02.jpg", "03.jpg", "04.jpg"].map((f) => `/projects/avant-garde-in-the-city/${f}`),
+    focus: { "02.jpg": "58% 33%" },
   },
   {
     slug: "aura-botanica",
     title: "Aura Botánica",
     role: "Production & Styling",
     description: "Romantic editorial among iron and glass. White and flowers.",
-    images: photos("aura-botanica", 3),
-    focus: { "01.jpg": "50% 43%", "02.jpg": "50% 40%" },
+    images: ["02.jpg", "03.jpg"].map((f) => `/projects/aura-botanica/${f}`),
+    focus: { "02.jpg": "50% 40%" },
   },
 ];
 

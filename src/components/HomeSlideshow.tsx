@@ -96,15 +96,17 @@ export default function HomeSlideshow({ slides, interval = 312 }: Props) {
   useEffect(() => {
     if (hasEnteredCookie()) return;
     let loaded = 0;
-    const found: Record<string, Size> = {};
     slides.forEach(({ src }) => {
       const img = new Image();
       img.onload = img.onerror = () => {
-        if (img.naturalWidth) found[src] = { w: img.naturalWidth, h: img.naturalHeight };
+        // Record each size as soon as it's known, so the first photo can show
+        // already framed instead of jumping once the rest finish loading.
+        if (img.naturalWidth) {
+          const size = { w: img.naturalWidth, h: img.naturalHeight };
+          setSizes((prev) => ({ ...prev, [src]: size }));
+        }
         loaded += 1;
-        if (loaded < slides.length) return;
-        setSizes(found);
-        setReady(true);
+        if (loaded === slides.length) setReady(true);
       };
       img.src = src;
     });
@@ -161,9 +163,12 @@ export default function HomeSlideshow({ slides, interval = 312 }: Props) {
               alt=""
               aria-hidden="true"
               loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : undefined}
               style={fit ? undefined : placeOn(s.focus, s.zoom ?? 1, sizes[s.src], view)}
+              // Stay hidden until framed: drawn before its size is known, the
+              // photo would sit in a generic crop and then shift into place.
               className={`absolute ${fit ? "inset-0 h-full w-full object-contain" : ""} ${
-                i === current ? "" : "opacity-0"
+                i === current && sizes[s.src] && view.w ? "" : "opacity-0"
               }`}
             />
           );

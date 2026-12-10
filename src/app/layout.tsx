@@ -23,7 +23,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the splash script sets data-splash-skip on
+    // <html> before React hydrates (only this element's attributes are exempt).
+    <html
+      lang="en"
+      className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         <main className="flex-1 pt-16 md:pt-20">{children}</main>
