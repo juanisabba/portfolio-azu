@@ -1,4 +1,4 @@
-import HomeSlideshow from "@/components/HomeSlideshow";
+import SplashColumns from "@/components/SplashColumns";
 import { focusOf } from "@/data/projects";
 
 // Photos shown edge to edge horizontally instead of zoomed in to fill the screen.
@@ -13,27 +13,26 @@ const ZOOM: Record<string, number> = {
   "/projects/pedro-del-hierro/01.jpg": 1.15,
 };
 
+// Splash-only focal points, overriding `focus` in data/projects.ts (which the
+// project rows also use).
+const FOCUS: Record<string, string> = {};
+
 // Fixed play order, mixed by hand so photos from the same project don't sit
-// next to each other (except Pedro 01 → 03, on purpose). Focal points come
+// next to each other. Focal points come
 // from `focus` in data/projects.ts.
 const slides = [
-  "/projects/pedro-del-hierro/01.jpg",
+  "/projects/aura-botanica/02.jpg",
   "/projects/pedro-del-hierro/03.jpg",
   "/projects/aquazzura/home-01.jpg",
   "/projects/the-new-west/01.jpg",
-  "/projects/pinko/02.jpg",
   "/projects/carolina-herrera/01.jpg",
-  "/projects/back-in-70s/01.jpg",
-  "/projects/aquazzura/home-02.jpg",
   "/projects/pinko/06.jpg",
   "/projects/the-new-west/02.jpg",
-  "/projects/purificacion-garcia/01.jpg",
-  "/projects/pedro-del-hierro/02.jpg",
-  "/projects/aura-botanica/02.jpg",
+  "/projects/side-quest/01.jpg",
   "/projects/pinko/05.jpg",
 ].map((src) => ({
   src,
-  focus: focusOf(src),
+  focus: FOCUS[src] ?? focusOf(src),
   zoom: ZOOM[src],
   fit: FIT_WIDTH.has(src) ? ("width" as const) : undefined,
   desktopOnly: DESKTOP_ONLY.has(src),
@@ -44,5 +43,7 @@ const slides = [
  * the page from the first paint; hidden pre-paint while the "entered" cookie lives.
  */
 export default function Splash() {
-  return <HomeSlideshow slides={slides} interval={450} />;
+  // Test: vertical photo columns. To undo, render
+  // <HomeSlideshow slides={slides} interval={450} /> again.
+  return <SplashColumns slides={slides} />;
 }

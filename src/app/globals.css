@@ -44,6 +44,42 @@ html[data-splash-skip] .splash {
   display: none;
 }
 
+/* Intro photo columns (see components/SplashColumns.tsx): scroll up from
+   --from until the column's bottom meets the screen's bottom. */
+@keyframes splash-col {
+  from {
+    transform: translateY(var(--from, 0));
+  }
+  to {
+    transform: translateY(calc(-100% + 100vh));
+  }
+}
+.splash-col {
+  animation-name: splash-col;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  animation-fill-mode: both;
+  transition: opacity 0.4s;
+}
+@keyframes splash-text {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.splash-text {
+  animation: splash-text 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-col,
+  .splash-text {
+    animation: none;
+  }
+}
+
 /* Header links: underline grows from the left on hover; stays on active page. */
 .nav-link {
   position: relative;
