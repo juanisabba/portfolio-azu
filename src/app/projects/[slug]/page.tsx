@@ -41,6 +41,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <Gallery images={project.images} title={project.title} />
 
+      {project.credits && (
+        // Lined up with the description column above the photos.
+        <Reveal className="mt-16 md:mt-20 md:grid md:grid-cols-12 md:gap-8">
+          <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 gap-y-2 text-xs tracking-[0.15em] uppercase md:col-span-5 md:col-start-8">
+            {project.credits.map(([role, name]) => (
+              <div key={role} className="contents">
+                <dt className="text-[10px] leading-5 opacity-60">{role}</dt>
+                <dd className="text-sm leading-5 tracking-normal normal-case">{name}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      )}
+
       <nav className="mt-20 flex justify-between border-t border-foreground/10 py-8 text-xs tracking-[0.2em] uppercase">
         <Link href={`/projects/${prev.slug}`} className="hover:opacity-50">
           ← {prev.title}

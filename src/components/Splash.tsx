@@ -24,8 +24,10 @@ const slides = [
   "/projects/aura-botanica/02.jpg",
   "/projects/pedro-del-hierro/03.jpg",
   "/projects/aquazzura/home-01.jpg",
+  "/projects/red-carpet/01.jpg",
   "/projects/the-new-west/01.jpg",
   "/projects/carolina-herrera/01.jpg",
+  "/projects/too-late-for-lace/01.jpg",
   "/projects/pinko/06.jpg",
   "/projects/the-new-west/02.jpg",
   "/projects/side-quest/01.jpg",
@@ -45,5 +47,14 @@ const slides = [
 export default function Splash() {
   // Test: vertical photo columns. To undo, render
   // <HomeSlideshow slides={slides} interval={450} /> again.
-  return <SplashColumns slides={slides} />;
+  return (
+    <SplashColumns
+      slides={slides}
+      // Where the columns stop: Side Quest bottom right, Carolina Herrera top middle.
+      place={[
+        { src: "/projects/side-quest/01.jpg", column: 2, row: 5 },
+        { src: "/projects/carolina-herrera/01.jpg", column: 1, row: 4 },
+      ]}
+    />
+  );
 }

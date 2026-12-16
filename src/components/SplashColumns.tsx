@@ -16,6 +16,12 @@ type Props = {
   slides: Slide[];
   /** Photos per column. */
   perColumn?: number;
+  /**
+   * Hand placements, applied in order after the automatic layout: each moves
+   * photo `src` (its copy nearest the bottom right) to `column`/`row` (from 0, top-left), swapping it with the
+   * photo there. The last rows are the ones on screen when the columns stop.
+   */
+  place?: { src: string; column: number; row: number }[];
 };
 
 // Per column: start offset, duration and delay, so the three columns travel
@@ -85,7 +91,7 @@ function layout(slides: Slide[], perColumn: number, count: number): Slide[][] {
  * Intro of photo columns that scroll up fast and ease to a stop, then show the
  * name and Enter button over the last row. Three columns on desktop, two on phones.
  */
-export default function SplashColumns({ slides, perColumn = 6 }: Props) {
+export default function SplashColumns({ slides, perColumn = 6, place = [] }: Props) {
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(true);
 
@@ -122,6 +128,13 @@ export default function SplashColumns({ slides, perColumn = 6 }: Props) {
   if (!open) return null;
 
   const columns = layout(slides, perColumn, COLUMNS.length);
+  for (const { src, column, row } of place) {
+    // A photo can repeat: take the copy nearest the bottom right.
+    const c = columns.findLastIndex((col) => col.some((p) => p.src === src));
+    if (c < 0 || !columns[column]?.[row]) continue;
+    const r = columns[c].findLastIndex((p) => p.src === src);
+    [columns[c][r], columns[column][row]] = [columns[column][row], columns[c][r]];
+  }
   const longest = Math.max(...COLUMNS.map((c) => c.duration + c.delay));
 
   return (

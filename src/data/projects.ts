@@ -19,6 +19,8 @@ export type Project = {
    * file name, as "x% y%". Photos not listed are centered.
    */
   focus?: Record<string, string>;
+  /** Credits shown on the project page, as [role, name] pairs. */
+  credits?: [string, string][];
   /** How the project is laid out on the home page. Defaults to the first two photos side by side. */
   home?: HomeLayout;
 };
@@ -52,6 +54,16 @@ export const projects: Project[] = [
     // 01: seated on the stool. 02: lying on the floor, chin on fist.
     // 03: landscape, reclining; he sits on the right third.
     focus: { "01.jpg": "35% 30%", "02.jpg": "58% 40%", "03.jpg": "72% 40%" },
+    credits: [
+      ["Photographer", "Paula Diaz Marcos"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Izan Mane"],
+      ["Jacket", "Adidas"],
+      ["Cap, Button-down Shirt, Tie, Pants, Boots", "Zara"],
+      ["Purse", "Fendi"],
+      ["Glasses", "Miu Miu"],
+    ],
     home: { type: "full", image: "03.jpg", aspect: "3/2" },
   },
   {
@@ -62,7 +74,56 @@ export const projects: Project[] = [
     images: photos("the-new-west", 2),
     // 01: upper body. 02: raised boot + his hands.
     focus: { "01.jpg": "55% 30%", "02.jpg": "42% 55%" },
+    credits: [
+      ["Photographer", "Diego Martinez"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Marco Gamo"],
+      ["T-shirt", "Nanushka"],
+      ["Jean Shorts", "Saint Laurent"],
+      ["Boots", "Zara"],
+    ],
     home: { type: "staggered", images: ["01.jpg", "02.jpg"] },
+  },
+  {
+    slug: "red-carpet",
+    title: "Red Carpet",
+    role: "Styling",
+    description: "Evening styling. Black halter gown and shaggy cream fur against a plastic backdrop.",
+    images: photos("red-carpet", 5),
+    // 01: close-up in fur. 02: arms crossed, white wall. 03: profile, bare back.
+    // 04: full length, backless gown. 05: fur over the gown.
+    focus: { "01.jpg": "45% 30%", "02.jpg": "50% 30%", "03.jpg": "45% 30%", "04.jpg": "50% 30%", "05.jpg": "50% 25%" },
+    credits: [
+      ["Photographer", "Paula Diaz Marcos"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Izabel Tevdoradze"],
+      ["Dress", "Juan Vidal"],
+      ["Jacket", "Zara"],
+      ["Jewelry", "Fassino Joyería"],
+      ["Heels", "Jimmy Choo"],
+    ],
+    home: { type: "pair", images: ["01.jpg", "02.jpg"] },
+  },
+  {
+    slug: "too-late-for-lace",
+    title: "Too Late for Lace",
+    role: "Styling",
+    description: "Editorial. Sheer black lace, patent knee boots, fishnets and a leather coat.",
+    images: photos("too-late-for-lace", 2),
+    // 01: on the chair, legs raised. 02: sitting on the floor, leather coat.
+    focus: { "01.jpg": "50% 50%", "02.jpg": "50% 35%" },
+    credits: [
+      ["Photographer", "Paula Diaz Marcos"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Neu Zamora"],
+      ["Blouse, Trench Coat & Boots", "Zara"],
+      ["Tights", "Calzedonia"],
+      ["Hair Clips", "Stradivarius"],
+    ],
+    home: { type: "staggered", images: ["01.jpg", "02.jpg"], flip: true },
   },
   {
     slug: "pinko",
@@ -72,17 +133,35 @@ export const projects: Project[] = [
     description: "Studio e-commerce. Blue croc leather, washed denim and red accents.",
     images: photos("pinko", 6),
     focus: { "01.jpg": "46% 30%", "02.jpg": "50% 25%", "05.jpg": "50% 40%", "06.jpg": "50% 55%" },
+    credits: [
+      ["Photographer", "Paula Diaz Marcos"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Allende Ubis"],
+      ["Jacket", "Pinko"],
+      ["Pants", "Pepe Jeans"],
+      ["Heels", "Marni"],
+      ["Jewelry", "H&M"],
+    ],
     home: { type: "triptych", images: ["01.jpg", "02.jpg", "03.jpg"] },
   },
   {
     slug: "pedro-del-hierro",
-    title: "Pedro de Hierro",
+    title: "Pedro del Hierro",
     role: "E-commerce",
-    client: "Pedro de Hierro",
+    client: "Pedro del Hierro",
     description: "Menswear e-commerce production. Studio with industrial backdrop.",
     images: photos("pedro-del-hierro", 4),
     // 03: upper hand gripping the sweater.
     focus: { "01.jpg": "43% 8%", "02.jpg": "47% 26%", "03.jpg": "60% 28%" },
+    credits: [
+      ["Photographer", "Diego Martinez"],
+      ["Stylist", "Azul Gogna"],
+      ["MUAH", "Daniela Puello"],
+      ["Model", "Marco Gamo"],
+      ["Sweater & Pants", "Pedro del Hierro"],
+      ["Shoes", "Marni"],
+    ],
     home: { type: "offset", image: "02.jpg", side: "right" },
   },
   {
@@ -90,10 +169,26 @@ export const projects: Project[] = [
     title: "Bodegón Aquazzura",
     role: "Styling",
     client: "Aquazzura",
-    description: "Accessories still life. Photography: Alexander Gross & Jennifer Bauser.",
+    description: "Accessories still life.",
     images: photos("aquazzura", 2),
     focus: { "01.jpg": "56% 42%", "02.jpg": "50% 39%", "home-01.jpg": "50% 45%", "home-02.jpg": "54% 46%" },
+    credits: [
+      ["Photographer", "Alexander Gross"],
+      ["Stylist", "Azul Gogna"],
+      ["Purse", "Aquazzura"],
+      ["Lamp", "Zara Home"],
+    ],
     home: { type: "full", image: "home-01.jpg", aspect: "16/9" },
+  },
+  {
+    slug: "bodegon-dior",
+    title: "Bodegón Dior",
+    role: "Styling",
+    client: "Dior",
+    description: "Beauty still life. Solar Bronze nail polish poured over macarons.",
+    images: photos("bodegon-dior", 1),
+    focus: { "01.jpg": "50% 40%" },
+    home: { type: "offset", image: "01.jpg", side: "left" },
   },
   {
     slug: "carolina-herrera",
@@ -123,15 +218,6 @@ export const projects: Project[] = [
     images: ["01.jpg", "02.jpg", "05.jpg", "06.jpg"].map((f) => `/projects/back-in-70s/${f}`),
     focus: { "01.jpg": "54% 42%", "02.jpg": "56% 39%" },
     home: { type: "pair", images: ["01.jpg", "02.jpg"] },
-  },
-  {
-    slug: "avant-garde-in-the-city",
-    title: "Avant-Garde in the City",
-    role: "Production & Styling",
-    description: "Shot on the streets of Buenos Aires. Black, sheer layers and tartan.",
-    images: ["02.jpg", "03.jpg", "04.jpg"].map((f) => `/projects/avant-garde-in-the-city/${f}`),
-    focus: { "02.jpg": "58% 33%" },
-    home: { type: "triptych", images: ["02.jpg", "03.jpg", "04.jpg"] },
   },
   {
     slug: "aura-botanica",
