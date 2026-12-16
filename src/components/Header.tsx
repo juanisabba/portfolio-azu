@@ -51,7 +51,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-background/85 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out motion-reduce:transition-none ${
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-background/85 backdrop-blur-md transition-[translate,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           scrolled && !open ? "border-foreground/10" : "border-transparent"
         } ${hidden && !open ? "-translate-y-full" : ""}`}
       >
