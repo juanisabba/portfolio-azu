@@ -113,7 +113,7 @@ export default function Header() {
               onClick={close}
               aria-current={isActive(l.href) ? "page" : undefined}
               style={{ transitionDelay: open ? `${80 + i * 60}ms` : "0ms" }}
-              className={`font-serif text-5xl font-light transition-all duration-500 ease-out aria-[current=page]:italic ${
+              className={`self-start text-sm tracking-[0.2em] uppercase transition-all duration-500 ease-out aria-[current=page]:underline aria-[current=page]:underline-offset-8 ${
                 open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
             >

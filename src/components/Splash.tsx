@@ -55,6 +55,32 @@ export default function Splash() {
         { src: "/projects/side-quest/01.jpg", column: 2, row: 5 },
         { src: "/projects/carolina-herrera/01.jpg", column: 1, row: 4 },
       ]}
+      // Phones (two columns) end the same way: The New West bottom left, Side
+      // Quest bottom right; Too Late for Lace moved up to keep the two New West
+      // photos apart.
+      placeMobile={[
+        { src: "/projects/side-quest/01.jpg", column: 1, row: 5 },
+        { src: "/projects/the-new-west/01.jpg", column: 0, row: 5 },
+        { src: "/projects/too-late-for-lace/01.jpg", column: 0, row: 4 },
+        // Red Carpet close-up in fur above Side Quest, where Aura Botánica fell.
+        { src: "/projects/red-carpet/01.jpg", column: 1, row: 4 },
+        // That swap left Aura Botánica twice; a phones-only photo replaces one.
+        {
+          src: "/projects/bodegon-dior/01.jpg",
+          column: 1,
+          row: 1,
+          focus: focusOf("/projects/bodegon-dior/01.jpg"),
+        },
+      ]}
+      // Fills the empty space beside Aura Botánica at the start, where the
+      // right column begins lower down.
+      aboveMobile={[
+        {
+          src: "/projects/pedro-del-hierro/01.jpg",
+          column: 1,
+          focus: focusOf("/projects/pedro-del-hierro/01.jpg"),
+        },
+      ]}
     />
   );
 }

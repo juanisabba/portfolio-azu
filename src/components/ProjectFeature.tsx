@@ -76,16 +76,18 @@ export default function ProjectFeature({ project, index }: Props) {
     const flip = layout.flip ?? false;
     return (
       <Reveal className="px-4 md:px-10">
-        <Link href={href} className="group grid grid-cols-12 items-start gap-y-4 md:gap-x-4">
-          <div className={`col-span-12 md:col-span-7 ${flip ? "md:col-start-6" : ""}`}>
-            <Photo src={src(big)} alt={`${project.title} — photo 1`} aspect="3/4" sizes="(min-width: 768px) 58vw, 100vw" />
+        <Link href={href} className="group grid grid-cols-12 items-start gap-x-2 md:gap-x-4">
+          <div
+            className={`col-span-6 row-start-1 md:col-span-7 ${flip ? "col-start-7 md:col-start-6" : "col-start-1"}`}
+          >
+            <Photo src={src(big)} alt={`${project.title} — photo 1`} aspect="3/4" sizes="(min-width: 768px) 58vw, 50vw" />
           </div>
           <div
-            className={`col-span-7 md:col-span-4 md:row-start-1 md:mt-[40%] ${
-              flip ? "col-start-1" : "col-start-6 md:col-start-9"
+            className={`col-span-6 row-start-1 md:col-span-4 md:mt-[40%] ${
+              flip ? "col-start-1" : "col-start-7 md:col-start-9"
             }`}
           >
-            <Photo src={src(small)} alt={`${project.title} — photo 2`} aspect="3/4" sizes="(min-width: 768px) 33vw, 58vw" />
+            <Photo src={src(small)} alt={`${project.title} — photo 2`} aspect="3/4" sizes="(min-width: 768px) 33vw, 50vw" />
             <p className="mt-3 flex flex-col gap-1 text-[10px] tracking-[0.15em] uppercase md:mt-4 md:text-xs">
               <span>
                 <span className="mr-3 text-muted">{number}</span>
