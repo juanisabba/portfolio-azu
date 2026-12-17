@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact Azul Gogna, fashion stylist and producer in Buenos Aires, for editorials, campaigns and brand content.",
+};
 
 export default function ContactPage() {
   const items = [

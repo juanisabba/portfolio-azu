@@ -8,3 +8,6 @@ export const site = {
   instagramHandle: "azul_gogna",
   year: "2026",
 };
+
+/** Canonical origin (the apex domain redirects here). */
+export const SITE_URL = "https://www.azulgogna.com";

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Azul Gogna, fashion stylist and producer based in Buenos Aires. Studied Fashion Production, Styling and Visual Merchandising at Escuela Argentina de Moda and Vogue College of Fashion.",
+};
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (

@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 export default function Home() {
   return (
     <>
-      <h1 className="sr-only">Azul Gogna — Fashion stylist &amp; producer</h1>
+      <h1 className="sr-only">Azul Gogna — Fashion stylist &amp; producer in Buenos Aires</h1>
 
       <Splash />
 

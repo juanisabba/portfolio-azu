@@ -15,7 +15,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { title: project.title, description: project.description } : {};
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.description,
+    openGraph: { title: project.title, description: project.description, images: [project.images[0]] },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
