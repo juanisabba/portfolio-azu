@@ -9,7 +9,7 @@ export default function Home() {
 
       <Splash />
 
-      <div className="flex flex-col gap-32 md:gap-56">
+      <div className="flex flex-col gap-20 md:gap-32">
         {projects.map((p, i) => (
           <ProjectFeature key={p.slug} project={p} index={i} />
         ))}

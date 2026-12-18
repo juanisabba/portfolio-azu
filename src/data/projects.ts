@@ -83,7 +83,7 @@ export const projects: Project[] = [
       ["Jean Shorts", "Saint Laurent"],
       ["Boots", "Zara"],
     ],
-    home: { type: "staggered", images: ["01.jpg", "02.jpg"] },
+    home: { type: "offset", image: "01.jpg", side: "left" },
   },
   {
     slug: "red-carpet",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       ["Tights", "Calzedonia"],
       ["Hair Clips", "Stradivarius"],
     ],
-    home: { type: "staggered", images: ["01.jpg", "02.jpg"], flip: true },
+    home: { type: "offset", image: "01.jpg", side: "right" },
   },
   {
     slug: "pinko",
